@@ -1,0 +1,21 @@
+{
+  "name": "tax-calculator",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+  "start": "node src/app.js",
+  "test": "jasmine"
+}
+,
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "description": "",
+  "dependencies": {
+    "express": "^5.2.1"
+  },
+  "devDependencies": {
+    "jasmine": "^6.0.0"
+  }
+}

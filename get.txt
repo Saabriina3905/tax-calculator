@@ -1,0 +1,97 @@
+1.
+Question 1
+What term describes verifying code for errors, adherence to coding standards, and identifying unused variables?
+
+
+Compiling
+
+
+
+Building
+
+
+
+Pushing
+
+
+
+Linting
+
+
+1 point
+2.
+Question 2
+When is the function of the “-t” option in a docker build?
+
+
+Time of build
+
+
+
+Used to specify the tag name for the build
+
+
+
+Specifies that the directory needs to be archived
+
+
+
+Runs a test application
+
+
+1 point
+3.
+Question 3
+(True or False) You can run a docker image before it is built or pulled.
+
+
+True
+
+
+
+False
+
+
+1 point
+4.
+Question 4
+What is the correct method to deploy a YAML file in Kubernetes?
+
+
+kubectl -f deploymongo.yml
+
+
+
+kubeapply deploymongo.yml
+
+
+
+kubectl apply deploymongo.yml
+
+
+
+kubectl apply -f deploymongo.yml
+
+
+1 point
+5.
+Question 5
+On which port number is the front-end application deployed on Code Engine?
+
+
+3060
+
+
+
+9000
+
+
+
+8080
+
+
+
+3000
+
+
+1 point

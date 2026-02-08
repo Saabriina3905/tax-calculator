@@ -3,19 +3,38 @@ kind: Task
 metadata:
   name: npm
 spec:
+  workspaces:
+    - name: source
   steps:
-    - name: install
+    - name: npm-install
       image: node:18
+      workingDir: $(workspaces.source.path)
       script: |
+        #!/usr/bin/env sh
+        set -eu
         npm install
+    - name: npm-build
+      image: node:18
+      workingDir: $(workspaces.source.path)
+      script: |
+        #!/usr/bin/env sh
+        set -eu
+        npm run build --if-present
 ---
 apiVersion: tekton.dev/v1beta1
 kind: Task
 metadata:
   name: jasmine
 spec:
+  workspaces:
+    - name: source
   steps:
-    - name: test
+    - name: run-tests
       image: node:18
+      workingDir: $(workspaces.source.path)
       script: |
+        #!/usr/bin/env sh
+        set -eu
+        npm install
+        # If jasmine is a devDependency, this will run it via npm script
         npm test

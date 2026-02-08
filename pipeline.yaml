@@ -1,21 +1,21 @@
 apiVersion: tekton.dev/v1beta1
-kind: Task
+kind: Pipeline
 metadata:
-  name: npm
+  name: giftlink-pipeline
 spec:
-  steps:
-    - name: install
-      image: node:18
-      script: |
-        npm install
----
-apiVersion: tekton.dev/v1beta1
-kind: Task
-metadata:
-  name: jasmine
-spec:
-  steps:
-    - name: test
-      image: node:18
-      script: |
-        npm test
+  tasks:
+    - name: npminstall
+      taskRef:
+        name: npm
+
+    - name: tests
+      runAfter:
+        - npminstall
+      taskRef:
+        name: jasmine
+
+    - name: build
+      runAfter:
+        - tests
+      taskRef:
+        name: build
